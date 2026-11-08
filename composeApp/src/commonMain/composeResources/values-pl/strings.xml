@@ -797,4 +797,8 @@
     <string name="settings_magnet_links">Pliki torrent i linki magnet</string>
     <string name="settings_magnet_links_desc">Otwieraj pliki .torrent i linki typu magnet za pomocą programu qBitController</string>
     <string name="settings_set_as_default">Ustaw jako domyślny</string>
+    <string name="torrent_option_share_limit_mode">Tryb</string>
+    <string name="torrent_option_share_limit_mode_default">Domyślny</string>
+    <string name="torrent_option_share_limit_mode_match_any">Dopasuj dowolny limit</string>
+    <string name="torrent_option_share_limit_mode_match_all">Spełnij wszystkie ograniczenia</string>
 </resources>
