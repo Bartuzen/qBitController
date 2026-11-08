@@ -797,4 +797,8 @@
         <item quantity="many">Теги успешно удалены из %1$d торрентов.</item>
         <item quantity="other">Теги успешно удалены из %1$d торрентов.</item>
     </plurals>
+    <string name="torrent_option_share_limit_mode">Режим</string>
+    <string name="torrent_option_share_limit_mode_default">Стандартно</string>
+    <string name="torrent_option_share_limit_mode_match_any">Соответствовать любому ограничению</string>
+    <string name="torrent_option_share_limit_mode_match_all">Соответствовать всем ограничениям</string>
 </resources>
