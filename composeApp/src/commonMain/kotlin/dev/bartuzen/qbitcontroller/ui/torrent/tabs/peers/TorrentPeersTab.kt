@@ -156,7 +156,6 @@ import qbitcontroller.composeapp.generated.resources.torrent_peers_flag_peer_fro
 import qbitcontroller.composeapp.generated.resources.torrent_peers_flag_peer_snubbed
 import qbitcontroller.composeapp.generated.resources.torrent_peers_flag_utp
 import qbitcontroller.composeapp.generated.resources.torrent_peers_invalid
-import qbitcontroller.composeapp.generated.resources.torrent_peers_ip_format
 import qbitcontroller.composeapp.generated.resources.torrent_peers_selected
 
 @Composable
@@ -503,7 +502,7 @@ private fun PeerItem(
                 }
 
                 Text(
-                    text = stringResource(Res.string.torrent_peers_ip_format, peer.ip, peer.port),
+                    text = peer.address,
                     style = MaterialTheme.typography.titleMedium,
                 )
 
@@ -723,7 +722,7 @@ private fun PeerDetailsDialog(peer: TorrentPeer, onDismiss: () -> Unit, modifier
     Dialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(Res.string.torrent_peers_ip_format, peer.ip, peer.port)) },
+        title = { Text(text = peer.address) },
         text = {
             Column {
                 Column(

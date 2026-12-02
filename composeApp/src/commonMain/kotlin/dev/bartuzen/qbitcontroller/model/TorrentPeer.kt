@@ -20,10 +20,13 @@ data class TorrentPeer(
     val countryCode: String?,
 
     @SerialName("ip")
-    val ip: String,
+    val ip: String? = null,
 
     @SerialName("port")
-    val port: Int,
+    val port: Int? = null,
+
+    @SerialName("i2p_dest")
+    val i2pDest: String? = null,
 
     @SerialName("flags")
     @Serializable(with = PeerFlagSerializer::class)
@@ -59,7 +62,7 @@ data class TorrentPeer(
     @Serializable(with = PeerFilesSerializer::class)
     val files: List<String> = emptyList(),
 ) {
-    val address = "$ip:$port"
+    val address = i2pDest ?: "$ip:$port"
 }
 
 object PeerFlagSerializer : KSerializer<List<PeerFlag>> {

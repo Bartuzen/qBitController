@@ -454,7 +454,6 @@
     <string name="torrent_trackers_edited">Tracker edited successfully.</string>
     <string name="torrent_trackers_url_cannot_be_empty">Tracker URL cannot be empty.</string>
 
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">Add Peers</string>
     <string name="torrent_peers_action_ban">Ban Peers</string>
     <string name="torrent_peers_add_hint">Peers</string>
