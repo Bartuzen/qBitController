@@ -400,7 +400,6 @@
     <string name="torrent_files_error_path_is_invalid_or_in_use">Het pad is onjuist of al in gebruik.</string>
     <string name="torrent_trackers_edited">Tracker is bijgewerkt.</string>
     <string name="torrent_trackers_url_cannot_be_empty">Tracker URL mag niet leeg zijn.</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">Peers toevoegen</string>
     <string name="torrent_peers_action_ban">Peers blokkeren</string>
     <string name="torrent_peers_add_hint">Peers</string>

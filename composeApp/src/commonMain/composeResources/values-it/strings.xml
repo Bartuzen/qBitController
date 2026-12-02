@@ -398,7 +398,6 @@
     <string name="torrent_trackers_deleted">Tracker eliminati con successo.</string>
     <string name="torrent_trackers_edited">Tracker modificato con successo.</string>
     <string name="torrent_trackers_url_cannot_be_empty">L\'URL del tracker non può essere vuoto.</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">Aggiungi peer</string>
     <string name="torrent_peers_action_ban">Blocca peer</string>
     <string name="torrent_peers_add_hint">Peer</string>

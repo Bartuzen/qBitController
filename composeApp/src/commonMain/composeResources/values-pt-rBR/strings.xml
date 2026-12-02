@@ -19,7 +19,6 @@
         <item quantity="other">Tem certeza que deseja excluir %1$d rastreadores?</item>
     </plurals>
     <string name="torrent_peers_action_ban">Banir peers</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_add_hint">Peers</string>
     <string name="torrent_peers_invalid">Os peers inseridos não são válidos.</string>
     <string name="torrent_peers_details_country">País</string>

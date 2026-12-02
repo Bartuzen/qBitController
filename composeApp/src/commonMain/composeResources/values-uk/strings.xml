@@ -273,7 +273,6 @@
     <string name="torrent_trackers_add_hint">Трекери</string>
     <string name="torrent_trackers_action_edit">Редагувати трекер</string>
     <string name="torrent_trackers_url_cannot_be_empty">Адреса відстежувача не повинна бути пустою.</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">Додати піри</string>
     <string name="torrent_peers_action_ban">Забанити піри</string>
     <plurals name="torrent_peers_ban_title">

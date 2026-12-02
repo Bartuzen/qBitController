@@ -413,7 +413,6 @@
     <string name="search_result_filter_seeds">Semillas</string>
     <string name="rss_rule_apply_rule_to_feeds">Aplicar una regla a los feeds</string>
     <string name="torrent_overview_last_activity">Última actividad</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="rss_rule_delete_confirm">¿Está seguro de que desea eliminar la regla %1$s?</string>
     <string name="rss_rule_not_found">No se pude encontrar la regla.</string>
     <string name="rss_rule_rename_success">Se ha cambiado el nombre de la regla RSS.</string>

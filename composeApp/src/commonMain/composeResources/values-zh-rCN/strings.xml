@@ -308,7 +308,6 @@
     <string name="torrent_trackers_deleted">已成功删除 Trackers。</string>
     <string name="torrent_trackers_edited">已成功编辑 Tracker。</string>
     <string name="torrent_trackers_url_cannot_be_empty">Tracker URL 不得为空。</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">添加用户</string>
     <string name="torrent_peers_action_ban">封禁用户</string>
     <string name="torrent_peers_add_hint">用户</string>

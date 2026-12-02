@@ -403,7 +403,6 @@
     <string name="torrent_trackers_deleted">Trackery usunięte pomyślnie.</string>
     <string name="torrent_trackers_edited">Trackery zedytowane pomyślnie.</string>
     <string name="torrent_trackers_url_cannot_be_empty">Link do trackera nie może być pusty.</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">Dodaj peery</string>
     <string name="torrent_peers_action_ban">Zbanuj peery</string>
     <string name="torrent_peers_add_hint">Peery</string>
