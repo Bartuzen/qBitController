@@ -467,7 +467,6 @@
     <string name="speed_kibibytes_per_second">KiB/s</string>
     <string name="speed_mebibytes_per_second">MiB/s</string>
     <string name="search_start_category_books">Bøger</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="settings_theme">Tema</string>
     <string name="torrent_overview_time_active">Tid Aktiv</string>
     <string name="torrent_add_stop_condition_metadata_received">Metadata modtaget</string>
