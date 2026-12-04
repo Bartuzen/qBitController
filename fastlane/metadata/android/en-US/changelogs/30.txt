@@ -1,0 +1,6 @@
+- Added force start option to torrent list
+- Added option to add and remove tags to torrents in torrent list
+- Added mode option to custom torrent share limits
+- Added option to remember last selected server
+- Added magnet link handler for Windows
+- Bug fixes
