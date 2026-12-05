@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toBitmap
-import dev.bartuzen.qbitcontroller.R
+import dev.bartuzen.qbitcontroller.library.R
 
 @Composable
 actual fun AppIcon(modifier: Modifier) {
