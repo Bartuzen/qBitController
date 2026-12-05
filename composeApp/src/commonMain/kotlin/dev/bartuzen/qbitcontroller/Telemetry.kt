@@ -6,10 +6,23 @@ import androidx.compose.runtime.getValue
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 
-expect object Telemetry {
+interface TelemetryDelegate {
     fun setCurrentScreen(screen: String, tab: String? = null)
 }
 
+object Telemetry {
+    private var delegate: TelemetryDelegate? = null
+
+    fun setDelegate(delegate: TelemetryDelegate) {
+        this.delegate = delegate
+    }
+
+    fun setCurrentScreen(screen: String, tab: String? = null) {
+        delegate?.setCurrentScreen(screen, tab)
+    }
+}
+
+@Suppress("ComposableNaming")
 @Composable
 fun registerCurrentScreenTelemetry(navController: NavController) {
     val entry by navController.currentBackStackEntryAsState()
