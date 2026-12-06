@@ -308,7 +308,6 @@
     <string name="torrent_trackers_deleted">已成功删除 Trackers。</string>
     <string name="torrent_trackers_edited">已成功编辑 Tracker。</string>
     <string name="torrent_trackers_url_cannot_be_empty">Tracker URL 不得为空。</string>
-    <string name="torrent_peers_ip_format">%1$s:%2$d</string>
     <string name="torrent_peers_action_add">添加用户</string>
     <string name="torrent_peers_action_ban">封禁用户</string>
     <string name="torrent_peers_add_hint">用户</string>
@@ -689,4 +688,8 @@
     <string name="settings_traffic_stats_in_list_complete">总计（会话）</string>
     <string name="settings_server_delete_confirm">确定要删除此服务器吗？</string>
     <string name="settings_remember_last_selected_server">记住上次选择的服务器</string>
+    <string name="torrent_list_action_force_start">强制开始</string>
+    <string name="torrent_overview_piece_size">分片大小</string>
+    <string name="torrent_overview_pieces_completed">已下载</string>
+    <string name="settings_set_as_default">设为默认</string>
 </resources>
