@@ -19,6 +19,7 @@ import io.ktor.utils.io.readBuffer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +27,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 
@@ -254,33 +254,16 @@ class TorrentOverviewViewModel(
         }
 
         // setting download path when auto TMM is enabled has no effect, so we need to set auto TMM first
-        val delayDownloadPathRequest = autoTmm != null && downloadPath != null
+        // auto TMM is at index 0 and download path at index 1 when both are set
+        val delayedDownloadPathRequest = if (autoTmm != null && downloadPath != null) requests.removeAt(1) else null
 
-        var isErrored = false
+        val error = requests.map { request -> async { request() } }.awaitAll()
+            .firstOrNull { it is RequestResult.Error } as RequestResult.Error?
+            ?: delayedDownloadPathRequest?.invoke() as? RequestResult.Error
 
-        requests.filterIndexed { index, _ ->
-            !delayDownloadPathRequest || index != -1
-        }.map { request ->
-            launch {
-                val result = request()
-                if (result is RequestResult.Error) {
-                    isErrored = true
-                    eventChannel.send(Event.Error(result))
-                    throw CancellationException()
-                }
-            }
-        }.joinAll()
-        if (delayDownloadPathRequest && !isErrored) {
-            launch {
-                val result = requests[1]()
-                if (result is RequestResult.Error) {
-                    isErrored = true
-                    eventChannel.send(Event.Error(result))
-                }
-            }
-        }
-
-        if (!isErrored) {
+        if (error != null) {
+            eventChannel.send(Event.Error(error))
+        } else {
             eventChannel.send(Event.OptionsUpdated)
             loadTorrent()
         }
