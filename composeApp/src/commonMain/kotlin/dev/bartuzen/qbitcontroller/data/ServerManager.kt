@@ -22,8 +22,7 @@ class ServerManager(
     )
     val serversFlow = _serversFlow.asStateFlow()
 
-    fun getServer(serverId: Int) =
-        getServerOrNull(serverId) ?: throw IllegalStateException("Couldn't find server with id $serverId")
+    fun getServer(serverId: Int) = getServerOrNull(serverId) ?: error("Couldn't find server with id $serverId")
 
     fun getServerOrNull(serverId: Int) = serversFlow.value.find { it.id == serverId }
 
