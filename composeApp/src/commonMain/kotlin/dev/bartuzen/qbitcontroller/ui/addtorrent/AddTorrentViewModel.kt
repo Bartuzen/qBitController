@@ -190,7 +190,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -201,7 +201,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -212,7 +212,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
