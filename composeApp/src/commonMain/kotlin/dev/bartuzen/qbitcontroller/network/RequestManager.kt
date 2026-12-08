@@ -23,15 +23,9 @@ import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.serialization.Configuration
 import io.ktor.serialization.kotlinx.json.DefaultJson
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import qbitcontroller.composeapp.generated.resources.Res
 import qbitcontroller.composeapp.generated.resources.app_name
@@ -207,53 +201,37 @@ class RequestManager(
     suspend fun <T : Any> request(serverId: Int, block: suspend (service: TorrentService) -> Response<T>) =
         catchRequestError(
             block = {
-                val initialLoginLock = getInitialLoginLock(serverId)
-
-                initialLoginLock.lock()
-                if (serverId !in loggedInServerIds) {
-                    val loginResponse = tryLogin(serverId)
-                    if (loginResponse is RequestResult.Success) {
-                        loggedInServerIds.add(serverId)
-                        initialLoginLock.tryUnlock()
-
-                        tryRequest(serverId, block)
-                    } else {
-                        loginResponse as RequestResult.Error
-                    }
-                } else {
-                    initialLoginLock.tryUnlock()
-                    val response = tryRequest(serverId, block)
-
-                    if (response is RequestResult.Error.RequestError.InvalidCredentials) {
-                        val loginResponse = tryLogin(serverId)
-
-                        if (loginResponse is RequestResult.Success) {
-                            tryRequest(serverId, block)
-                        } else {
-                            loginResponse as RequestResult.Error
+                // null means the server was already logged in
+                val initialLoginResponse = getInitialLoginLock(serverId).withLock {
+                    if (serverId !in loggedInServerIds) {
+                        tryLogin(serverId).also {
+                            if (it is RequestResult.Success) {
+                                loggedInServerIds.add(serverId)
+                            }
                         }
                     } else {
-                        response
+                        null
                     }
                 }
-            },
-            finally = {
-                withContext(NonCancellable) {
-                    val initialLoginLock = getInitialLoginLock(serverId)
 
-                    if (initialLoginLock.isLocked) {
-                        initialLoginLock.tryUnlock()
+                when (initialLoginResponse) {
+                    is RequestResult.Success -> tryRequest(serverId, block)
+                    is RequestResult.Error -> initialLoginResponse
+                    null -> {
+                        val response = tryRequest(serverId, block)
+
+                        if (response is RequestResult.Error.RequestError.InvalidCredentials) {
+                            when (val loginResponse = tryLogin(serverId)) {
+                                is RequestResult.Success -> tryRequest(serverId, block)
+                                is RequestResult.Error -> loginResponse
+                            }
+                        } else {
+                            response
+                        }
                     }
                 }
             },
         )
-
-    private fun Mutex.tryUnlock() {
-        try {
-            unlock()
-        } catch (_: IllegalStateException) {
-        }
-    }
 }
 
 sealed class RequestResult<out T : Any?> {
@@ -278,10 +256,7 @@ sealed class RequestResult<out T : Any?> {
 
 expect fun createHttpClient(serverConfig: ServerConfig, block: HttpClientConfig<*>.() -> Unit): HttpClient
 
-expect suspend fun <T> catchRequestError(
-    block: suspend () -> RequestResult<T>,
-    finally: suspend () -> Unit = {},
-): RequestResult<T>
+expect suspend fun <T> catchRequestError(block: suspend () -> RequestResult<T>): RequestResult<T>
 
 expect fun supportsSelfSignedCertificates(): Boolean
 expect fun supportsDnsOverHttps(): Boolean

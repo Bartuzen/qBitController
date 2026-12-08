@@ -19,7 +19,7 @@ actual fun createHttpClient(serverConfig: ServerConfig, block: HttpClientConfig<
     block()
 }
 
-actual suspend fun <T> catchRequestError(block: suspend () -> RequestResult<T>, finally: suspend () -> Unit) = try {
+actual suspend fun <T> catchRequestError(block: suspend () -> RequestResult<T>) = try {
     block()
 } catch (e: DarwinHttpRequestException) {
     when (e.origin.code) {
@@ -34,8 +34,6 @@ actual suspend fun <T> catchRequestError(block: suspend () -> RequestResult<T>, 
         throw e
     }
     RequestResult.Error.RequestError.Unknown("${e::class.simpleName} ${e.message}")
-} finally {
-    finally()
 }
 
 actual fun supportsSelfSignedCertificates() = false

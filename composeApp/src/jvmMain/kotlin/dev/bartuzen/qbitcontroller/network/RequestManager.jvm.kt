@@ -78,10 +78,7 @@ actual fun createHttpClient(serverConfig: ServerConfig, block: HttpClientConfig<
     }
 }
 
-actual suspend fun <T> catchRequestError(
-    block: suspend () -> RequestResult<T>,
-    finally: suspend () -> Unit,
-): RequestResult<T> = try {
+actual suspend fun <T> catchRequestError(block: suspend () -> RequestResult<T>): RequestResult<T> = try {
     block()
 } catch (_: ConnectException) {
     RequestResult.Error.RequestError.CannotConnect
@@ -94,8 +91,6 @@ actual suspend fun <T> catchRequestError(
         throw e
     }
     RequestResult.Error.RequestError.Unknown("${e::class.simpleName} ${e.message}")
-} finally {
-    finally()
 }
 
 actual fun supportsSelfSignedCertificates() = true
