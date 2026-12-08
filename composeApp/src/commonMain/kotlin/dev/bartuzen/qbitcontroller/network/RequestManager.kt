@@ -10,6 +10,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.UserAgent
+import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BasicAuthCredentials
 import io.ktor.client.plugins.auth.providers.basic
@@ -17,6 +18,7 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.cookies.AcceptAllCookiesStorage
 import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.serialization.Configuration
@@ -87,15 +89,20 @@ class RequestManager(
             storage = AcceptAllCookiesStorage()
         }
 
-        install(HttpTimeout) {
-            CoroutineScope(Dispatchers.Default).launch {
-                settingsManager.connectionTimeout.flow.collectLatest {
-                    requestTimeoutMillis = it.seconds.inWholeMilliseconds
-                    connectTimeoutMillis = it.seconds.inWholeMilliseconds
-                    socketTimeoutMillis = it.seconds.inWholeMilliseconds
+        install(HttpTimeout)
+
+        install(
+            createClientPlugin("ConnectionTimeoutSetting") {
+                onRequest { request, _ ->
+                    val timeout = settingsManager.connectionTimeout.value.seconds.inWholeMilliseconds
+                    request.timeout {
+                        requestTimeoutMillis = timeout
+                        connectTimeoutMillis = timeout
+                        socketTimeoutMillis = timeout
+                    }
                 }
-            }
-        }
+            },
+        )
 
         install(UserAgent) {
             agent = runBlocking { "${getString(Res.string.app_name)}/${BuildConfig.Version}" }
