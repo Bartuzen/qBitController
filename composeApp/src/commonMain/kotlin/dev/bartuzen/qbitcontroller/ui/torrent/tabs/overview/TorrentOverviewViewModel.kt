@@ -454,19 +454,25 @@ class TorrentOverviewViewModel(
     }
 
     fun exportTorrent(file: PlatformFile) = viewModelScope.launch {
+        var isWriteFailed = false
         when (
             val result = repository.exportTorrent(serverId, torrentHash) { channel ->
                 try {
                     val buffer = channel.readBuffer()
                     file.sink().write(buffer, buffer.remaining)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
+                    isWriteFailed = true
                     file.tryDelete()
                     eventChannel.send(Event.TorrentExportError)
                 }
             }
         ) {
             is RequestResult.Success -> {
-                eventChannel.send(Event.TorrentExported)
+                if (!isWriteFailed) {
+                    eventChannel.send(Event.TorrentExported)
+                }
             }
             is RequestResult.Error.ApiError if result.code == 409 -> {
                 eventChannel.send(Event.TorrentExportError)
@@ -486,6 +492,8 @@ class TorrentOverviewViewModel(
     suspend fun PlatformFile.tryDelete() {
         try {
             delete()
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
         }
     }
