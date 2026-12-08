@@ -90,12 +90,12 @@ class TorrentOverviewViewModel(
                         result.data.first()
                     } else {
                         eventChannel.send(Event.TorrentNotFound)
-                        throw CancellationException()
+                        throw CancellationException(null)
                     }
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
             }
         }
@@ -106,11 +106,11 @@ class TorrentOverviewViewModel(
                 }
                 is RequestResult.Error.ApiError if result.code == 404 -> {
                     eventChannel.send(Event.TorrentNotFound)
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
             }
         }
@@ -121,11 +121,11 @@ class TorrentOverviewViewModel(
                 }
                 is RequestResult.Error.ApiError if result.code == 404 -> {
                     eventChannel.send(Event.TorrentNotFound)
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
             }
         }
@@ -266,7 +266,7 @@ class TorrentOverviewViewModel(
                 if (result is RequestResult.Error) {
                     isErrored = true
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException(null)
                 }
             }
         }.joinAll()
@@ -426,7 +426,7 @@ class TorrentOverviewViewModel(
                     is RequestResult.Success -> {}
                     is RequestResult.Error -> {
                         eventChannel.send(Event.Error(result))
-                        throw CancellationException()
+                        throw CancellationException(null)
                     }
                 }
             }
@@ -437,7 +437,7 @@ class TorrentOverviewViewModel(
                     is RequestResult.Success -> {}
                     is RequestResult.Error -> {
                         eventChannel.send(Event.Error(result))
-                        throw CancellationException()
+                        throw CancellationException(null)
                     }
                 }
             }
