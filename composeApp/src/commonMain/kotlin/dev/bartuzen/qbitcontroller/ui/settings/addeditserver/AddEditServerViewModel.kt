@@ -49,10 +49,10 @@ class AddEditServerViewModel(
         val job = viewModelScope.launch {
             val result = catchRequestError(
                 block = {
-                    val service =
-                        requestManager.buildTorrentService(serverConfig, requestManager.buildHttpClient(serverConfig))
-
-                    val response = service.login(serverConfig.username ?: "", serverConfig.password ?: "")
+                    val response = requestManager.buildHttpClient(serverConfig).use { client ->
+                        requestManager.buildTorrentService(serverConfig, client)
+                            .login(serverConfig.username ?: "", serverConfig.password ?: "")
+                    }
 
                     val code = response.code
                     val body = response.body
