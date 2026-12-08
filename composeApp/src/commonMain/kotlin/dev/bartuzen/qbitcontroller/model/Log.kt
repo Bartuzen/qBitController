@@ -33,7 +33,7 @@ object LogTypeSerializer : KSerializer<LogType> {
             2 -> LogType.INFO
             4 -> LogType.WARNING
             8 -> LogType.CRITICAL
-            else -> throw IllegalStateException("Unknown log type: $intValue")
+            else -> error("Unknown log type: $intValue")
         }
     }
 }
