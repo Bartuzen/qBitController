@@ -70,12 +70,12 @@ class EditRssRuleViewModel(
                         rule
                     } else {
                         eventChannel.send(Event.RuleNotFound)
-                        throw CancellationException()
+                        throw CancellationException("Error was already reported")
                     }
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -89,7 +89,7 @@ class EditRssRuleViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -116,7 +116,7 @@ class EditRssRuleViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }

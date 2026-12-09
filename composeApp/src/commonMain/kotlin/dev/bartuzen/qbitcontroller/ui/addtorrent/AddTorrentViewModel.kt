@@ -132,8 +132,11 @@ class AddTorrentViewModel(
                 _isAdding.value = false
                 return@launch
             } catch (e: Exception) {
-                eventChannel.send(Event.FileReadError("${e::class.simpleName} ${e.message}"))
                 _isAdding.value = false
+                if (e is CancellationException) {
+                    throw e
+                }
+                eventChannel.send(Event.FileReadError("${e::class.simpleName} ${e.message}"))
                 return@launch
             }
 
@@ -190,7 +193,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -201,7 +204,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -212,7 +215,7 @@ class AddTorrentViewModel(
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }

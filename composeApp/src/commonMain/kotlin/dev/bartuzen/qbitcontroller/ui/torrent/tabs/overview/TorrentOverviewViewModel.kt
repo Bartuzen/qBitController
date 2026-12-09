@@ -90,12 +90,12 @@ class TorrentOverviewViewModel(
                         result.data.first()
                     } else {
                         eventChannel.send(Event.TorrentNotFound)
-                        throw CancellationException()
+                        throw CancellationException("Error was already reported")
                     }
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -106,11 +106,11 @@ class TorrentOverviewViewModel(
                 }
                 is RequestResult.Error.ApiError if result.code == 404 -> {
                     eventChannel.send(Event.TorrentNotFound)
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -121,11 +121,11 @@ class TorrentOverviewViewModel(
                 }
                 is RequestResult.Error.ApiError if result.code == 404 -> {
                     eventChannel.send(Event.TorrentNotFound)
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
                 is RequestResult.Error -> {
                     eventChannel.send(Event.Error(result))
-                    throw CancellationException()
+                    throw CancellationException("Error was already reported")
                 }
             }
         }
@@ -253,7 +253,6 @@ class TorrentOverviewViewModel(
             return@launch
         }
 
-        // setting download path when auto TMM is enabled has no effect, so we need to set auto TMM first
         // auto TMM is at index 0 and download path at index 1 when both are set
         val delayedDownloadPathRequest = if (autoTmm != null && downloadPath != null) requests.removeAt(1) else null
 
@@ -409,7 +408,7 @@ class TorrentOverviewViewModel(
                     is RequestResult.Success -> {}
                     is RequestResult.Error -> {
                         eventChannel.send(Event.Error(result))
-                        throw CancellationException()
+                        throw CancellationException("Error was already reported")
                     }
                 }
             }
@@ -420,7 +419,7 @@ class TorrentOverviewViewModel(
                     is RequestResult.Success -> {}
                     is RequestResult.Error -> {
                         eventChannel.send(Event.Error(result))
-                        throw CancellationException()
+                        throw CancellationException("Error was already reported")
                     }
                 }
             }
