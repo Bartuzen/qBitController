@@ -1,28 +1,20 @@
 @file:Suppress("UnstableApiUsage")
-@file:OptIn(ExperimentalEncodingApi::class)
 
-import android.databinding.tool.ext.joinToCamelCaseAsVar
 import dev.bartuzen.qbitcontroller.Versions
 import org.gradle.internal.extensions.core.serviceOf
 import org.gradle.internal.os.OperatingSystem
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jmailen.gradle.kotlinter.tasks.ConfigurableKtLintTask
-import java.io.FileInputStream
-import java.util.Locale
-import java.util.Properties
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.composeHotReload)
     alias(libs.plugins.kotlinxSerialization)
     alias(libs.plugins.kotlinter)
-    alias(libs.plugins.baselineprofile)
     alias(libs.plugins.buildConfig)
 
     id("dev.bartuzen.qbitcontroller.language")
@@ -30,13 +22,21 @@ plugins {
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "dev.bartuzen.qbitcontroller.library"
+        compileSdk = Versions.Android.CompileSdk
+        minSdk = Versions.Android.MinSdk
+
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(Versions.Android.JvmTarget))
 
             freeCompilerArgs.addAll(
                 "-opt-in=com.google.accompanist.permissions.ExperimentalPermissionsApi",
             )
+        }
+
+        androidResources {
+            enable = true
         }
     }
 
@@ -75,7 +75,7 @@ kotlin {
 
     sourceSets {
         val commonMain by getting {
-            kotlin.srcDir(layout.buildDirectory.file("generated/kotlin"))
+            kotlin.srcDir(tasks.named("generateLanguageList"))
 
             dependencies {
                 implementation(libs.compose.runtime)
@@ -167,8 +167,6 @@ kotlin {
 
                 implementation(libs.material)
 
-                implementation(libs.androidx.profileinstaller)
-
                 implementation(libs.accompanist.permissions)
 
                 implementation(libs.work.runtime)
@@ -206,121 +204,8 @@ buildConfig {
     buildConfigField("LatestReleaseUrl", "https://api.github.com/repos/Bartuzen/qBitController/releases/latest")
 }
 
-android {
-    namespace = "dev.bartuzen.qbitcontroller"
-    compileSdk = Versions.Android.CompileSdk
-
-    defaultConfig {
-        applicationId = "dev.bartuzen.qbitcontroller"
-        minSdk = Versions.Android.MinSdk
-        targetSdk = Versions.Android.TargetSdk
-        versionCode = Versions.AppVersionCode
-        versionName = Versions.AppVersion
-    }
-
-    flavorDimensions += "firebase"
-    productFlavors {
-        create("free") {
-            dimension = "firebase"
-            isDefault = true
-        }
-        create("firebase") {
-            dimension = "firebase"
-        }
-    }
-
-    signingConfigs {
-        create("release") {
-            val keystorePropertiesFile = rootProject.file("keystore.properties")
-            val keystoreProperties = Properties()
-
-            if (keystorePropertiesFile.exists()) {
-                keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-            }
-
-            fun getProperty(vararg name: String): String? {
-                val propertyName = name.toList().joinToCamelCaseAsVar()
-                val envName = "QBITCONTROLLER_" + name.joinToString("_").uppercase(Locale.US)
-                return keystoreProperties.getProperty(propertyName) ?: System.getenv(envName)
-            }
-
-            val base64StoreFile = getProperty("store", "file", "base64")
-            if (base64StoreFile != null) {
-                val decodedBytes = Base64.decode(base64StoreFile)
-                val tempFile = File.createTempFile("keystore-qbitcontroller-", ".jks")
-                tempFile.outputStream().use { it.write(decodedBytes) }
-                storeFile = tempFile
-                tempFile.deleteOnExit()
-            } else {
-                storeFile = getProperty("store", "file")?.let { file(it) }
-            }
-
-            storePassword = getProperty("store", "password")
-            keyAlias = getProperty("key", "alias")
-            keyPassword = getProperty("key", "password")
-        }
-    }
-
-    buildTypes {
-        debug {
-            applicationIdSuffix = ".debug"
-            isDefault = true
-        }
-
-        release {
-            postprocessing {
-                isRemoveUnusedCode = true
-                isRemoveUnusedResources = true
-                isObfuscate = false
-                isOptimizeCode = true
-            }
-
-            if (System.getenv("QBITCONTROLLER_SIGN_RELEASE") == "true") {
-                signingConfig = signingConfigs.getByName("release")
-            }
-        }
-    }
-
-    compileOptions {
-        isCoreLibraryDesugaringEnabled = true
-
-        sourceCompatibility = Versions.Android.JavaVersion
-        targetCompatibility = Versions.Android.JavaVersion
-    }
-
-    buildFeatures {
-        compose = true
-    }
-
-    lint {
-        disable += listOf("MissingTranslation", "ExtraTranslation")
-    }
-
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
-    }
-}
-
-dependencies {
-    coreLibraryDesugaring(libs.desugar)
-    debugImplementation(libs.compose.ui.tooling)
-    baselineProfile(project(":baselineProfile"))
-
-    val firebaseImplementation by configurations
-    firebaseImplementation(platform(libs.firebase.bom))
-    firebaseImplementation(libs.firebase.analytics)
-    firebaseImplementation(libs.firebase.crashlytics)
-}
-
-val isFirebaseEnabled = gradle.startParameter.taskRequests.any { task ->
-    task.args.any { arg ->
-        arg.contains("Firebase")
-    }
-}
-if (isFirebaseEnabled) {
-    apply(plugin = libs.plugins.firebase.googleServices.get().pluginId)
-    apply(plugin = libs.plugins.firebase.crashlytics.get().pluginId)
+compose.resources {
+    publicResClass = true
 }
 
 compose.desktop {

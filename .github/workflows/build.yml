@@ -56,9 +56,9 @@ jobs:
       - name: Rename & move APK file
         run: |
           if [ "${{ inputs.sign-android }}" = "true" ]; then
-            apk_path=composeApp/build/outputs/apk/free/release/composeApp-free-release.apk
+            apk_path=androidApp/build/outputs/apk/free/release/androidApp-free-release.apk
           else
-            apk_path=composeApp/build/outputs/apk/free/release/composeApp-free-release-unsigned.apk
+            apk_path=androidApp/build/outputs/apk/free/release/androidApp-free-release-unsigned.apk
           fi
           mv "$apk_path" "qbitcontroller-${{ inputs.version }}-android.apk"
 

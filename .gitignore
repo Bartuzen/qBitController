@@ -58,7 +58,7 @@ google-services.json
 
 # Generated
 locales_config.xml
-/composeApp/src/androidMain/res/values*/strings_generated.xml
+/androidApp/src/main/res/values*/strings_generated.xml
 
 # Xcode
 .DS_Store

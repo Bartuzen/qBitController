@@ -5,8 +5,13 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.test)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.baselineprofile)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(Versions.Android.JvmTarget))
+    }
 }
 
 android {
@@ -18,12 +23,6 @@ android {
         targetCompatibility = Versions.Android.JavaVersion
     }
 
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.fromTarget(Versions.Android.JvmTarget))
-        }
-    }
-
     defaultConfig {
         minSdk = 28
         targetSdk = Versions.Android.TargetSdk
@@ -32,7 +31,7 @@ android {
         testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
     }
 
-    targetProjectPath = ":composeApp"
+    targetProjectPath = ":androidApp"
 
     flavorDimensions += listOf("firebase")
     productFlavors {
