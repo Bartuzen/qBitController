@@ -796,4 +796,8 @@
         <item quantity="many">Теги успішно видалено до %1$d торентів.</item>
         <item quantity="other">Теги успішно видалено до %1$d торентів.</item>
     </plurals>
+    <string name="torrent_option_share_limit_mode">Режим</string>
+    <string name="torrent_option_share_limit_mode_default">Типово</string>
+    <string name="torrent_option_share_limit_mode_match_any">Відповідати будь-якому ліміту</string>
+    <string name="torrent_option_share_limit_mode_match_all">Відповідати всім лімітам</string>
 </resources>
