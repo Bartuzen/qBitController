@@ -181,7 +181,11 @@ object EtaSerializer : KSerializer<Int?> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("Eta", PrimitiveKind.INT)
 
     override fun serialize(encoder: Encoder, value: Int?) {
-        throw UnsupportedOperationException()
+        if (value != null) {
+            encoder.encodeInt(value)
+        } else {
+            encoder.encodeNull()
+        }
     }
 
     override fun deserialize(decoder: Decoder): Int? {
@@ -339,7 +343,11 @@ object ShareLimitsModeSerializer : KSerializer<ShareLimitsMode?> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ShareLimitsMode", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: ShareLimitsMode?) {
-        throw UnsupportedOperationException()
+        if (value != null) {
+            encoder.encodeString(value.value)
+        } else {
+            encoder.encodeNull()
+        }
     }
 
     override fun deserialize(decoder: Decoder): ShareLimitsMode? {
@@ -365,7 +373,11 @@ object ShareLimitActionSerializer : KSerializer<ShareLimitAction?> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ShareLimitAction", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: ShareLimitAction?) {
-        throw UnsupportedOperationException()
+        if (value != null) {
+            encoder.encodeString(value.value)
+        } else {
+            encoder.encodeNull()
+        }
     }
 
     override fun deserialize(decoder: Decoder): ShareLimitAction? {
