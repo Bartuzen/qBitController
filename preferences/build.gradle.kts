@@ -11,7 +11,11 @@ plugins {
 kotlin {
     android {
         namespace = "dev.bartuzen.qbitcontroller.preferences"
-        compileSdk = Versions.Android.CompileSdk
+        compileSdk {
+            version = release(Versions.Android.CompileSdk) {
+                minorApiLevel = Versions.Android.CompileSdkMinor
+            }
+        }
         minSdk = Versions.Android.MinSdk
 
         compilerOptions {
@@ -20,15 +24,14 @@ kotlin {
     }
 
     jvm()
-    iosX64()
     iosArm64()
     iosSimulatorArm64()
 
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(compose.material3)
-                implementation(compose.materialIconsExtended)
+                implementation(libs.compose.material3)
+                implementation(libs.compose.icons.extended)
                 implementation(libs.androidx.lifecycle.viewModel)
             }
         }

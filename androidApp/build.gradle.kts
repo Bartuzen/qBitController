@@ -19,7 +19,11 @@ plugins {
 
 android {
     namespace = "dev.bartuzen.qbitcontroller"
-    compileSdk = Versions.Android.CompileSdk
+    compileSdk {
+        version = release(Versions.Android.CompileSdk) {
+            minorApiLevel = Versions.Android.CompileSdkMinor
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.bartuzen.qbitcontroller"

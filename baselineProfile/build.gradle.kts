@@ -16,7 +16,11 @@ kotlin {
 
 android {
     namespace = "dev.bartuzen.baselineprofile"
-    compileSdk = Versions.Android.CompileSdk
+    compileSdk {
+        version = release(Versions.Android.CompileSdk) {
+            minorApiLevel = Versions.Android.CompileSdkMinor
+        }
+    }
 
     compileOptions {
         sourceCompatibility = Versions.Android.JavaVersion

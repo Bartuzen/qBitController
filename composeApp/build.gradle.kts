@@ -24,7 +24,11 @@ plugins {
 kotlin {
     android {
         namespace = "dev.bartuzen.qbitcontroller.library"
-        compileSdk = Versions.Android.CompileSdk
+        compileSdk {
+            version = release(Versions.Android.CompileSdk) {
+                minorApiLevel = Versions.Android.CompileSdkMinor
+            }
+        }
         minSdk = Versions.Android.MinSdk
 
         compilerOptions {
@@ -41,7 +45,6 @@ kotlin {
     }
 
     listOf(
-        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -181,9 +184,6 @@ kotlin {
             }
         }
 
-        val iosX64Main by getting {
-            dependsOn(iosMain)
-        }
         val iosArm64Main by getting {
             dependsOn(iosMain)
         }

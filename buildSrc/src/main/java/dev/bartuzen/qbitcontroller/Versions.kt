@@ -7,9 +7,10 @@ object Versions {
     const val AppVersionCode = 30
 
     object Android {
-        const val CompileSdk = 36
+        const val CompileSdk = 37
+        const val CompileSdkMinor = 2
         const val TargetSdk = 36
-        const val MinSdk = 23
+        const val MinSdk = 24
 
         val JavaVersion = GradleJavaVersion.VERSION_21
         const val JvmTarget = "21"
