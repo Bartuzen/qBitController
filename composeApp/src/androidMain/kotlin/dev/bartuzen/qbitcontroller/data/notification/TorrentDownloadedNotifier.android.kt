@@ -9,9 +9,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import dev.bartuzen.qbitcontroller.MainActivity
-import dev.bartuzen.qbitcontroller.R
 import dev.bartuzen.qbitcontroller.data.ServerManager
+import dev.bartuzen.qbitcontroller.library.R
 import dev.bartuzen.qbitcontroller.model.Torrent
 import dev.bartuzen.qbitcontroller.model.TorrentState
 import dev.bartuzen.qbitcontroller.ui.torrent.TorrentKeys
@@ -112,7 +111,10 @@ actual class TorrentDownloadedNotifier : KoinComponent {
     }
 
     private fun sendNotification(serverId: Int, torrent: Torrent) {
-        val torrentIntent = Intent(context, MainActivity::class.java).apply {
+        val torrentIntent = Intent().setClassName(
+            context.packageName,
+            "dev.bartuzen.qbitcontroller.MainActivity",
+        ).apply {
             putExtra(TorrentKeys.ServerId, serverId)
             putExtra(TorrentKeys.TorrentHash, torrent.hash)
             putExtra(TorrentKeys.TorrentName, torrent.name)
@@ -145,7 +147,10 @@ actual class TorrentDownloadedNotifier : KoinComponent {
     }
 
     private fun sendSummaryNotification(serverId: Int) {
-        val mainIntent = Intent(context, MainActivity::class.java).apply {
+        val mainIntent = Intent().setClassName(
+            context.packageName,
+            "dev.bartuzen.qbitcontroller.MainActivity",
+        ).apply {
             putExtra(TorrentListKeys.ServerId, serverId)
 
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP

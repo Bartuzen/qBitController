@@ -23,4 +23,5 @@ plugins {
 rootProject.name = "qBitController"
 include(":composeApp")
 include(":preferences")
+include(":androidApp")
 include(":baselineProfile")

@@ -33,6 +33,8 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        initTelemetry()
+
         startKoin {
             androidContext(this@App)
             workManagerFactory()
