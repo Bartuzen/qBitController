@@ -32,18 +32,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: 21
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v4.4.3
         with:
           cache-disabled: ${{ inputs.disable-cache }}
 
@@ -66,7 +66,7 @@ jobs:
           mv "$apk_path" "qbitcontroller-${{ inputs.version }}-android.apk"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ inputs.sign-android && 'android' || 'android-unsigned' }}
           path: "qbitcontroller-${{ inputs.version }}-android.apk"
@@ -75,16 +75,16 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: 21
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v4.4.3
         with:
           cache-disabled: ${{ inputs.disable-cache }}
 
@@ -92,7 +92,7 @@ jobs:
         run: ./gradlew generateIosFiles
 
       - name: Setup latest Xcode
-        uses: maxim-lobanov/setup-xcode@v1
+        uses: maxim-lobanov/setup-xcode@v1.7.0
         with:
           xcode-version: latest-stable
 
@@ -108,7 +108,7 @@ jobs:
           zip -r "qbitcontroller-${{ inputs.version }}-ios.ipa" Payload
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ios-unsigned
           path: "iosApp/qbitcontroller-${{ inputs.version }}-ios.ipa"
@@ -133,16 +133,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: ${{ matrix.distribution }}
           java-version: ${{ matrix.javaVersion }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v4.4.3
         with:
           cache-disabled: ${{ inputs.disable-cache }}
 
@@ -154,7 +154,7 @@ jobs:
         run: mv composeApp/build/compose/binaries/main-release/msi/qBitController-*.msi "qbitcontroller-${{ inputs.version }}-windows-${{ matrix.arch }}.msi"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ matrix.artifactName }}
           path: "qbitcontroller-${{ inputs.version }}-windows-${{ matrix.arch }}.msi"
@@ -178,16 +178,16 @@ jobs:
       options: --privileged
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: 21
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v4.4.3
         with:
           cache-disabled: ${{ inputs.disable-cache }}
 
@@ -199,7 +199,7 @@ jobs:
         run: mv composeApp/build/flatpak/qBitController.flatpak "qbitcontroller-${{ inputs.version }}-linux-${{ matrix.arch }}.flatpak"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ matrix.artifactName }}
           path: "qbitcontroller-${{ inputs.version }}-linux-${{ matrix.arch }}.flatpak"
@@ -220,16 +220,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: 21
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v4.4.3
         with:
           cache-disabled: ${{ inputs.disable-cache }}
 
@@ -240,7 +240,7 @@ jobs:
         run: mv composeApp/build/compose/binaries/main-release/dmg/qBitController-*.dmg "qbitcontroller-${{ inputs.version }}-macos-${{ matrix.arch }}.dmg"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ matrix.artifactName }}
           path: "qbitcontroller-${{ inputs.version }}-macos-${{ matrix.arch }}.dmg"
