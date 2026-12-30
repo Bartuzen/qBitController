@@ -1,6 +1,7 @@
 ## Pull requests
 
 - Make sure to run the `formatKotlin` Gradle task before committing your changes.
+- If you add an action to a workflow or change its version, run `gh actions-lock` at the root of the repository and commit the updated `.github/workflows/actions.lock`. It is a GitHub CLI extension, installed with `gh extension install github/gh-actions-lock`.
 - Do not edit language files (`strings.xml`), except for the English file under the `values` folder. Translations are handled by Weblate, and manually editing translation files breaks it.
 - If you are making changes that only work with newer qBittorrent versions, make sure that your changes do not break qBitController when older qBittorrent versions are used. If your changes add new UI elements, try to keep them hidden when older qBittorrent versions are used.
 
