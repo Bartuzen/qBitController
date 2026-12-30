@@ -24,6 +24,9 @@ on:
       key-password:
         required: false
 
+permissions:
+  contents: read
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
