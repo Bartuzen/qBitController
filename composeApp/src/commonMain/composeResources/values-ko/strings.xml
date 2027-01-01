@@ -370,7 +370,7 @@
     <string name="rss_action_delete_feed">피드 삭제</string>
     <string name="rss_action_move_select_folder">폴더 선택</string>
     <string name="rss_hint_feed_name_optional">피드 이름 (선택적)</string>
-    <string name="rss_all_articles">모든 RSS문서</string>
+    <string name="rss_all_articles">모든 문서</string>
     <string name="rss_added_feed">피드가 성공적으로 추가되었습니다.</string>
     <string name="rss_success_feed_rename">피드 이름이 성공적으로 바뀌었습니다.</string>
     <string name="rss_success_feed_move">피드가 성공적으로 이동되었습니다.</string>
@@ -687,4 +687,30 @@
     <string name="settings_hide_server_urls">사이드바에서 서버 URL 숨기기</string>
     <string name="settings_server_delete_confirm">이 서버를 삭제하시겠습니까?</string>
     <string name="settings_hide_server_urls_desc">이름이 없는 서버의 URL도 표시됩니다</string>
+    <string name="torrent_list_action_force_start">강제 시작</string>
+    <string name="torrent_list_action_add_tags">태그 추가</string>
+    <string name="torrent_list_action_remove_tags">태그 제거</string>
+    <plurals name="torrent_list_torrents_force_start_success">
+        <item quantity="one">%1$d torrent force started successfully.</item>
+        <item quantity="other">%1$d개의 토렌트를 성공적으로 강제 시작했습니다.</item>
+    </plurals>
+    <plurals name="torrent_list_torrents_add_tags_success">
+        <item quantity="one">Tags added to %1$d torrent successfully.</item>
+        <item quantity="other">%1$d개의 토렌트에 성공적으로 태그를 추가했습니다.</item>
+    </plurals>
+    <plurals name="torrent_list_torrents_remove_tags_success">
+        <item quantity="one">Tags removed from %1$d torrent successfully.</item>
+        <item quantity="other">%1$d개의 토렌트에서 성공적으로 태그를 제거했습니다.</item>
+    </plurals>
+    <string name="torrent_option_share_limit_mode">모드</string>
+    <string name="torrent_overview_pieces_progress_format">%1$d/%2$d</string>
+    <string name="settings_remember_last_selected_server">최근 선택한 서버 기억</string>
+    <string name="settings_set_as_default">기본값으로 설정</string>
+    <string name="torrent_option_share_limit_mode_default">기본</string>
+    <string name="torrent_option_share_limit_mode_match_any">아무 제한이나 일치</string>
+    <string name="torrent_option_share_limit_mode_match_all">모든 제한에 일치</string>
+    <string name="torrent_overview_piece_size">조각 크기</string>
+    <string name="torrent_overview_pieces_completed">완료됨</string>
+    <string name="settings_magnet_links">토렌트 파일과 마그넷 링크</string>
+    <string name="settings_magnet_links_desc">qBitController로 .torrent 파일과 마그넷 링크를 엽니다</string>
 </resources>
