@@ -93,6 +93,10 @@ class AddTorrentRepository(
         service.getDefaultSavePath()
     }
 
+    suspend fun getPreferences(serverId: Int) = requestManager.request(serverId) { service ->
+        service.getPreferences()
+    }
+
     suspend fun getDirectoryContent(serverId: Int, path: String) = requestManager.request(serverId) { service ->
         service.getDirectoryContent(path)
     }

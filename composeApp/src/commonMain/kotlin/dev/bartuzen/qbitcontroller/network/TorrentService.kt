@@ -10,6 +10,7 @@ import dev.bartuzen.qbitcontroller.model.RssFeedWithData
 import dev.bartuzen.qbitcontroller.model.RssFeedWithDataSerializer
 import dev.bartuzen.qbitcontroller.model.RssRule
 import dev.bartuzen.qbitcontroller.model.Search
+import dev.bartuzen.qbitcontroller.model.ServerPreferences
 import dev.bartuzen.qbitcontroller.model.StartSearch
 import dev.bartuzen.qbitcontroller.model.Torrent
 import dev.bartuzen.qbitcontroller.model.TorrentFile
@@ -108,6 +109,8 @@ class TorrentService(
     suspend fun getVersion(): Response<String> = get("app/version")
 
     suspend fun getDefaultSavePath(): Response<String> = get("app/defaultSavePath")
+
+    suspend fun getPreferences(): Response<ServerPreferences> = get("app/preferences")
 
     suspend fun getDirectoryContent(path: String): Response<List<String>> = get(
         "app/getDirectoryContent",

@@ -219,13 +219,25 @@ class AddTorrentViewModel(
                 }
             }
         }
+        val preferencesDeferred = async {
+            when (val result = repository.getPreferences(serverId)) {
+                is RequestResult.Success -> {
+                    result.data
+                }
+                is RequestResult.Error -> {
+                    eventChannel.send(Event.Error(result))
+                    throw CancellationException("Error was already reported")
+                }
+            }
+        }
 
         try {
             val categories = categoriesDeferred.await()
             val tags = tagsDeferred.await()
             val defaultSavePath = defaultSavePathDeferred.await()
+            val preferences = preferencesDeferred.await()
 
-            setServerData(ServerData(categories, tags, defaultSavePath))
+            setServerData(ServerData(categories, tags, defaultSavePath, preferences.isAutoTorrentManagementEnabled))
         } catch (_: CancellationException) {
         }
     }
@@ -353,6 +365,7 @@ data class ServerData(
     val categoryList: List<Category>,
     val tagList: List<String>,
     val defaultSavePath: String,
+    val isAutoTorrentManagementEnabled: Boolean?,
 )
 
 private data class DirectoryInfo(
