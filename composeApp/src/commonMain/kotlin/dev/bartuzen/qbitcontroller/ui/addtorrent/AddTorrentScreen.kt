@@ -371,8 +371,11 @@ fun AddTorrentScreen(
         }
 
         val savePathText = savePath.text.ifBlank { null }
+        // Sending a save path makes qBittorrent turn off automatic management for the torrent
+        val isCategoryPathAutomatic = serverData?.isAutoTorrentManagementEnabled == true &&
+            savePathText == serverData?.categoryList?.find { it.name == selectedCategory }?.savePath
         val finalSavePath = when (autoTmm) {
-            null -> if (savePathText != serverData?.defaultSavePath) savePathText else null
+            null -> if (savePathText != serverData?.defaultSavePath && !isCategoryPathAutomatic) savePathText else null
             true -> null
             false -> savePathText
         }
